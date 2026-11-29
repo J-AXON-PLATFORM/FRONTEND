@@ -16,12 +16,15 @@ RUN npm run build
 FROM alpine:3.24@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6
 
 ARG VCS_REF=unknown
+ARG IMAGE_VERSION=unknown
+ARG BUILD_DATE=unknown
 
 LABEL org.opencontainers.image.title="J-AXON Frontend" \
       org.opencontainers.image.description="J-AXON web frontend" \
-      org.opencontainers.image.version="0.1.0" \
+      org.opencontainers.image.version="${IMAGE_VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}" \
-      org.opencontainers.image.source="https://github.com/J-AXON-PLATFORM/FRONTEND"
+      org.opencontainers.image.source="https://github.com/J-AXON-PLATFORM/FRONTEND" \
+      org.opencontainers.image.created="${BUILD_DATE}"
 
 RUN apk add --no-cache libstdc++ musl=1.2.6-r3 musl-utils=1.2.6-r3 zlib=1.4-r0 && \
     addgroup --system --gid 10001 jaxon && \
